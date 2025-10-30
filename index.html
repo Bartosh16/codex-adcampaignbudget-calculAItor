@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator budżetu kampanii produktu cyfrowego</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Kalkulator budżetu kampanii produktu cyfrowego</h1>
+        <p class="intro">
+          Wprowadź podstawowe dane, aby oszacować budżet reklamowy lub wynik,
+          który możesz osiągnąć. Wszystkie pola obsługują liczby w formacie
+          polskim (np. 10 000 lub 10,5).
+        </p>
+      </header>
+
+      <section class="card">
+        <form id="budget-form" novalidate>
+          <fieldset class="form-section">
+            <legend>Punkt wyjścia</legend>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="startingPoint"
+                value="budget"
+                checked
+                aria-describedby="budget-hint"
+              />
+              <span>Wiem, jaki budżet chcę przeznaczyć</span>
+            </label>
+            <p id="budget-hint" class="field-hint">
+              Wpisz całkowity budżet kampanii (łącznie z fee i podatkami).
+            </p>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="startingPoint"
+                value="revenue"
+                aria-describedby="revenue-hint"
+              />
+              <span>Wiem, jaki wynik sprzedażowy chcę osiągnąć</span>
+            </label>
+            <p id="revenue-hint" class="field-hint">
+              Wpisz docelowy przychód brutto, który chcesz wygenerować.
+            </p>
+          </fieldset>
+
+          <fieldset
+            class="form-section"
+            id="budget-start-section"
+            aria-live="polite"
+          >
+            <legend>Dane o budżecie</legend>
+            <label class="field">
+              <span>Całkowity budżet kampanii (PLN)</span>
+              <input type="text" name="totalBudget" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Liczba dni kampanii</span>
+              <input type="text" name="campaignDays" value="30" />
+            </label>
+          </fieldset>
+
+          <fieldset
+            class="form-section hidden"
+            id="revenue-start-section"
+            aria-live="polite"
+          >
+            <legend>Dane o wyniku sprzedażowym</legend>
+            <label class="field">
+              <span>Docelowy przychód z głównego produktu (PLN)</span>
+              <input type="text" name="revenueGoal" autocomplete="off" />
+            </label>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Dane o ofercie</legend>
+            <label class="field">
+              <span>Cena głównego produktu (PLN)</span>
+              <input type="text" name="productPrice" />
+            </label>
+            <label class="field">
+              <span>Zakładany współczynnik konwersji z zapisu do zakupu (%)</span>
+              <input type="text" name="conversionRate" value="3" />
+            </label>
+            <label class="field">
+              <span>Koszt zapisu na webinar/lead magnet (PLN)</span>
+              <input type="text" name="leadCost" value="10" />
+            </label>
+            <label class="field">
+              <span>Koszt zapisu na listę (jeśli inny) (PLN)</span>
+              <input type="text" name="listCost" placeholder="Opcjonalnie" />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="hasOto" />
+              <span>Czy jest One Time Offer (OTO)?</span>
+            </label>
+            <div class="oto-fields hidden" id="oto-fields">
+              <label class="field">
+                <span>Cena One Time Offer (PLN)</span>
+                <input type="text" name="otoPrice" />
+              </label>
+              <label class="field">
+                <span>
+                  Szacowany % kupujących OTO (wśród osób, które kupiły główny
+                  produkt)
+                </span>
+                <input type="text" name="otoTakeRate" value="10" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Podatki i koszty stałe</legend>
+            <label class="field">
+              <span>Fee agencji / freelancera (PLN)</span>
+              <input type="text" name="agencyFee" />
+            </label>
+            <label class="field">
+              <span>Ryczałt / podatek PIT (%)</span>
+              <input type="text" name="pitRate" value="15" />
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="vatPayer" />
+              <span>Firma jest płatnikiem VAT 23%</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Zasoby marketingowe</legend>
+            <p class="field-hint">
+              Zaznacz, jakie zasoby posiadasz – pomaga ocenić potencjał ciepłego
+              ruchu i remarketingu.
+            </p>
+            <div class="resources-grid">
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="pixel" />
+                <span>Pixel / konfiguracja analityki</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="remarketing" />
+                <span>Bazy do remarketingu</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="social" />
+                <span>Aktywne social media (Facebook / Instagram)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="mailing" />
+                <span>Lista mailingowa</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="clients" />
+                <span>Lista klientów</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="campaigns" />
+                <span>Wcześniejsze kampanie</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="warm-traffic" />
+                <span>Ciepły ruch (np. aktywni subskrybenci, leady)</span>
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="resources" value="first" />
+                <span>To pierwsza kampania</span>
+              </label>
+            </div>
+            <label class="field">
+              <span>Dodatkowe notatki (opcjonalnie)</span>
+              <textarea name="notes" rows="3"></textarea>
+            </label>
+          </fieldset>
+
+          <button type="submit" class="submit-button">Przelicz</button>
+        </form>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <h2>Wyniki kalkulacji</h2>
+        <div id="results" class="results"></div>
+        <p class="disclaimer">
+          Uwaga: Kalkulator nie uwzględnia kosztów kreacji reklamowych, grafik,
+          montażu, copy na reklamy, landingów, maili i innych zasobów twórczych
+          potrzebnych w kampanii.
+        </p>
+      </section>
+    </main>
+    <script src="script.js" defer></script>
+  </body>
+</html>
